@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carte de Visite - THIANE LAMESSE THIAM</title>
+    <!-- Chargement de Tailwind CSS pour un style moderne et responsive -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chargement des icônes Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Définition des couleurs et du dégradé Labo (Bleu/Cyan) */
+        .color-blue-labo-start { background-color: #00bcd4; /* Cyan vif */ }
+        .color-blue-labo-end { background-color: #007bb2; /* Bleu foncé */ }
+        .bg-gradient-labo {
+            background: linear-gradient(135deg, #00bcd4 0%, #007bb2 100%);
+        }
+        
+        body {
+            /* Utilisation d'une police système pour une meilleure performance et robustesse */
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+            background-color: #e5e7eb; /* Gris très clair pour le fond */
+        }
+
+        /* 1. Animation d'entrée professionnelle (Fade-in and subtle lift) */
+        @keyframes fadeInLift {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .vcard-container {
+            animation: fadeInLift 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; /* Courbe douce et pro */
+            opacity: 0; /* Important pour l'animation de départ */
+        }
+
+        /* Effet de survol professionnel pour les liens de contact (Shadow transition) */
+        .contact-link {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03); /* Ombre de base */
+        }
+        .contact-link:hover {
+            transform: translateY(-2px); /* Léger soulèvement */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* Ombre plus marquée */
+        }
+        
+        /* Style d'icône pour les micro-interactions */
+        .icon-box {
+            transition: transform 0.3s ease-in-out;
+        }
+
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <!-- Conteneur principal de la vCard -->
+    <div class="vcard-container w-full max-w-md bg-white rounded-2xl overflow-hidden shadow-2xl">
+
+        <!-- En-tête avec dégradé et informations principales -->
+        <!-- Ajustement du padding (p-6 au lieu de p-8 pb-10) pour réduire l'espace vertical -->
+        <div class="bg-gradient-labo p-6 flex flex-col items-center justify-center text-white relative">
+            
+            <!-- Ajustement de la marge supérieure et de la taille de la police -->
+            <h1 class="text-2xl font-extrabold text-center tracking-tight mt-0">THIANE LAMESSE THIAM</h1>
+            <p class="text-base font-medium text-gray-200 mt-1 uppercase opacity-90">General Manager</p>
+            
+            <!-- Informations Société, plus espacées mais avec une ligne de séparation plus fine/claire -->
+            <!-- mt-4 pt-3 au lieu de mt-6 pt-4 pour réduire l'espace -->
+            <div class="mt-4 pt-3 border-t border-white border-opacity-20 w-full text-center">
+                <h2 class="text-xl font-bold">TERANGA LABO</h2>
+                <p class="text-xs italic mt-0.5 font-light opacity-80">The Best Lab Solutions</p>
+            </div>
+        </div>
+
+        <!-- Section de contact cliquable -->
+        <div class="p-6 space-y-4 -mt-4">
+
+            <!-- Téléphone -->
+            <a href="tel:+221778531599" class="contact-link flex items-center p-4 rounded-xl bg-white hover:bg-gray-50 border border-gray-100">
+                <div class="icon-box bg-gradient-labo p-3 rounded-full mr-4 text-white shadow-md">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500">Téléphone Mobile</p>
+                    <p class="font-bold text-gray-800 tracking-wide">+221 77 853 15 99</p>
+                </div>
+                <i data-lucide="chevron-right" class="ml-auto text-gray-400 w-5 h-5"></i>
+            </a>
+
+            <!-- Email -->
+            <a href="mailto:thianethiam@terangalabo.com" class="contact-link flex items-center p-4 rounded-xl bg-white hover:bg-gray-50 border border-gray-100">
+                <div class="icon-box bg-gradient-labo p-3 rounded-full mr-4 text-white shadow-md">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500">Email Professionnel</p>
+                    <p class="font-bold text-gray-800 truncate">thianethiam@terangalabo.com</p>
+                </div>
+                <i data-lucide="chevron-right" class="ml-auto text-gray-400 w-5 h-5"></i>
+            </a>
+
+            <!-- Site Web -->
+            <a href="https://www.terangalabo.com" target="_blank" class="contact-link flex items-center p-4 rounded-xl bg-white hover:bg-gray-50 border border-gray-100">
+                <div class="icon-box bg-gradient-labo p-3 rounded-full mr-4 text-white shadow-md">
+                    <i data-lucide="globe" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500">Site Web</p>
+                    <p class="font-bold text-gray-800">www.terangalabo.com</p>
+                </div>
+                <i data-lucide="chevron-right" class="ml-auto text-gray-400 w-5 h-5"></i>
+            </a>
+            
+        </div>
+
+        <!-- Description de l'entreprise -->
+        <div class="px-6 pb-6 pt-2">
+            <h3 class="text-base font-semibold text-gray-700 mb-2 border-t pt-4">Domaine d'activité</h3>
+            <p class="text-gray-600 text-sm">
+                A reliable partner for chemicals and mining & industrial supply solutions.
+            </p>
+        </div>
+
+        <!-- Bouton d'action principal (Enregistrer le contact) avec transition de couleur au survol -->
+        <div class="p-6 pt-0">
+            <button onclick="downloadVCard()" class="w-full py-3 rounded-xl text-white font-bold text-lg transition duration-300 ease-in-out bg-gradient-labo hover:bg-gradient-to-r hover:from-blue-700 hover:to-blue-900 shadow-xl transform hover:scale-[1.005]">
+                Enregistrer le Contact (vCard)
+            </button>
+        </div>
+
+    </div>
+    
+    <!-- Script pour le téléchargement automatique de la vCard -->
+    <script>
+        // Fonction pour convertir les icônes Lucide en SVG
+        lucide.createIcons();
+
+        // Fonction pour générer et télécharger le fichier vCard
+        function downloadVCard() {
+            // Contenu du fichier vCard
+            const vCardContent = `BEGIN:VCARD
+VERSION:3.0
+N:THIAM;THIANE LAMESSE;;;
+FN:THIANE LAMESSE THIAM
+TITLE:General Manager
+ORG:TERANGA LABO
+EMAIL;TYPE=WORK:thianethiam@terangalabo.com
+TEL;TYPE=WORK,CELL:+221778531599
+URL:https://www.terangalabo.com
+END:VCARD`;
+
+            // Créer un Blob avec le contenu
+            const blob = new Blob([vCardContent], { type: 'text/vcard;charset=utf-8' });
+            
+            // Créer un lien de téléchargement temporaire
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'Thiane_Thiam_TERANGA_LABO.vcf'; // Nom du fichier
+            
+            // Simuler un clic pour déclencher le téléchargement
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+    </script>
+</body>
+</html>
